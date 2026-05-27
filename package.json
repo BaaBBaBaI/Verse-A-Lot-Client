@@ -1,0 +1,21 @@
+{
+  "name": "verse-a-lot",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:react": "npm run dev --workspace=react-app",
+    "dev:vue": "npm run dev --workspace=vue-app",
+    "dev": "npx concurrently \"npm run dev:react\" \"npm run dev:vue\"",
+    "build:react": "npm run build --workspace=react-app",
+    "build:vue": "npm run build --workspace=vue-app",
+    "build": "npm run build:react && npm run build:vue"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
