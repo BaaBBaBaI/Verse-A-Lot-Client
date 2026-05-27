@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+
+  /* M3 Geometry defaults */
+  --md-sys-shape-corner-xl: 28px;
+  --md-sys-shape-corner-lg: 24px;
+  --md-sys-shape-corner-md: 16px;
+  --md-sys-shape-corner-sm: 8px;
+
+  /* Elastic transitions */
+  --md-sys-transition-elastic: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --md-sys-transition-glow: box-shadow 0.3s ease, border-color 0.3s ease;
+
+  /* Bridge to Material 3 variables using our active theme preset values */
+  --md-sys-color-primary: var(--color-primary);
+  --md-sys-color-on-primary: var(--color-bg-primary);
+  --md-sys-color-primary-container: var(--color-primary-dark);
+  --md-sys-color-on-primary-container: var(--color-primary);
+  --md-sys-color-surface: var(--color-bg-sidebar);
+  --md-sys-color-surface-container: var(--color-bg-card);
+  --md-sys-color-surface-container-high: var(--color-bg-card-warning);
+  --md-sys-color-background: var(--color-bg-primary);
+  --md-sys-color-on-background: var(--color-text-primary);
+  --md-sys-color-outline: var(--color-border);
+  --md-sys-color-success: var(--color-success);
+  --md-sys-color-error: var(--color-danger);
+  --md-sys-color-secondary: var(--color-primary);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-bg-primary, #0F1210);
+  color: var(--color-text-primary, #E4E9E4);
+  transition: var(--md-sys-transition-elastic);
+  overflow: hidden;
+}
+
+/* Custom animations & Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--md-sys-shape-corner-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes dash-shiver {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -20; }
+}
+
+.animate-tab {
+  animation: tabFadeIn 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* M3 Expressive card style */
+.m3-card {
+  background-color: var(--color-bg-card, #1A221C);
+  border: 1px solid var(--color-border);
+  border-radius: var(--md-sys-shape-corner-xl);
+  padding: 24px;
+  transition: var(--md-sys-transition-elastic);
+}
+
+.m3-input {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: var(--md-sys-transition-elastic);
+  outline: none;
+}
+.m3-input:focus {
+  border-color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.m3-btn {
+  border-radius: 20px;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--md-sys-transition-elastic);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  color: var(--color-bg-primary);
+  background: var(--color-primary);
+}
+.m3-btn:hover {
+  background: var(--color-primary-hover);
+  transform: scale(1.02);
+}
+
+.m3-btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+.m3-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.m3-btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+}
+.m3-btn-danger:hover {
+  background: #dc2626;
+}
+
+/* Circle shiver animation */
+circle.shivering {
+  filter: url(#wave-displace);
+  animation: dash-shiver 1.5s infinite linear;
+}
